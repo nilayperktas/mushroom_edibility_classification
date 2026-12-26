@@ -1,0 +1,60 @@
+{
+  "training_records": 48714,
+  "training_species": 138,
+  "test_records": 12355,
+  "test_species": 35,
+  "previous_holdout_use": "Earlier Linear Regression evaluation",
+  "models": {
+    "Full": {
+      "model": "Random Forest",
+      "settings": {
+        "model__max_depth": 12
+      },
+      "metrics": {
+        "Macro F1": 0.6740959808660811,
+        "Balanced accuracy": 0.6734335395855077,
+        "p recall": 0.7383330848367378
+      },
+      "errors": {
+        "actual_e_predicted_e": 3437,
+        "actual_e_predicted_p": 2211,
+        "actual_p_predicted_e": 1755,
+        "actual_p_predicted_p": 4952
+      }
+    },
+    "ANOVA filter": {
+      "model": "Extra Trees",
+      "settings": {
+        "model__max_depth": 12
+      },
+      "metrics": {
+        "Macro F1": 0.5654848791634934,
+        "Balanced accuracy": 0.5654260474131505,
+        "p recall": 0.6212911883107202
+      },
+      "errors": {
+        "actual_e_predicted_e": 2878,
+        "actual_e_predicted_p": 2770,
+        "actual_p_predicted_e": 2540,
+        "actual_p_predicted_p": 4167
+      }
+    },
+    "Tree RFE": {
+      "model": "Logistic Regression",
+      "settings": {
+        "model__C": 1.0
+      },
+      "metrics": {
+        "Macro F1": 0.5354991219982761,
+        "Balanced accuracy": 0.5354806545400328,
+        "p recall": 0.5799910541225585
+      },
+      "errors": {
+        "actual_e_predicted_e": 2773,
+        "actual_e_predicted_p": 2875,
+        "actual_p_predicted_e": 2817,
+        "actual_p_predicted_p": 3890
+      }
+    }
+  }
+}
