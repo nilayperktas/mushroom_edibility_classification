@@ -1,0 +1,55 @@
+{
+  "model": "Extra Trees",
+  "path": "RFE",
+  "depth": 12,
+  "trees": 40,
+  "seed": 42,
+  "features": [
+    "numeric__stem-width",
+    "categorical__cap-shape_s",
+    "categorical__cap-surface_h",
+    "categorical__cap-surface_l",
+    "categorical__cap-surface_y",
+    "categorical__cap-color_w",
+    "categorical__gill-spacing_c",
+    "categorical__gill-spacing_d",
+    "categorical__stem-root_c",
+    "categorical__stem-root_r",
+    "categorical__stem-surface___missing__",
+    "categorical__stem-surface_g",
+    "categorical__stem-color_y",
+    "categorical__ring-type_z",
+    "categorical__spore-print-color_g",
+    "categorical__spore-print-color_n",
+    "categorical__spore-print-color_p",
+    "categorical__habitat_m",
+    "categorical__habitat_u",
+    "categorical__habitat_w",
+    "categorical__season_a",
+    "categorical__season_s",
+    "categorical__season_u",
+    "categorical__season_w"
+  ],
+  "sklearn": "1.8.0",
+  "metrics": {
+    "Macro F1": 0.5565376611531476,
+    "Balanced accuracy": 0.5618896302370657,
+    "p recall": 0.500372744893395,
+    "e recall": 0.6234065155807366
+  },
+  "labels": [
+    "e",
+    "p"
+  ],
+  "actual_by_predicted": [
+    [
+      3521,
+      2127
+    ],
+    [
+      3351,
+      3356
+    ]
+  ],
+  "history": "Previously used holdout. Supplementary evaluation, no retuning."
+}

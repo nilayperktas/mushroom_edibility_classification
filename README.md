@@ -1,79 +1,40 @@
-# Mushroom Edibility Classification | Myco Analytics
+# Myco Analytics | Mushroom edibility classification
 
-An academic Data Mining team project investigating whether machine learning models can classify simulated mushroom edibility labels for species that were not included in training. The focus is a leakage-aware evaluation rather than maximizing accuracy on randomly mixed records.
+FEE308 Data Mining · Nilay Nida Perktaş and Emirhan Uzun
 
-**Status:** Training, cross-validation, and held-out evaluation are available in the repository.  
-**Stack:** Python, pandas, NumPy, scikit-learn, Matplotlib, Jupyter Notebook
+How well can physical traits, habitat and season predict edibility labels for species groups absent from training? We compare full-feature models with ANOVA and recursive feature elimination (RFE). These simulated data cannot establish whether a mushroom is safe to eat.
 
-## Dataset
+## Setup
 
-[UCI Secondary Mushroom dataset](https://archive.ics.uci.edu/dataset/848/secondary) — 61,069 simulated records based on 173 species, with 20 predictive features (3 numeric and 17 categorical, including 2 binary features).
+Open the repository root in VS Code with the Python and Jupyter extensions. Use Python 3.12 to reproduce the comparison environment. Create a virtual environment once.
 
-| Split | Records | Species |
-|---|---:|---:|
-| Training and validation | 48,714 | 138 |
-| Held-out test | 12,355 | 35 |
-| **Total** | **61,069** | **173** |
-
-Target: `class` — `e` (edible) or `p` (poisonous or unknown edibility). The species group ID is used for splitting, not as a predictor.
-
-## Methodology
-
-1. Explored training data, label balance, feature types, and missing-value distributions.
-2. Created five stratified species-grouped folds; checked that no species appeared on both sides of a fold or in both the training and test splits.
-3. Used median imputation and StandardScaler for numeric features, and explicit missing-category handling with one-hot encoding for categorical features.
-4. Fitted preprocessing separately within each fold to avoid validation leakage.
-5. Compared a majority-class baseline, Logistic Regression, thresholded Linear Regression, and a Decision Tree (maximum depth 5).
-6. Selected the model by mean validation macro-F1, then refitted on all training data and evaluated it on the held-out species.
-
-Linear Regression treats `e = 0` and `p = 1` as numeric targets and maps scores of at least 0.50 to class `p`. Its scores are not probabilities.
-
-## Results
-
-### Five-fold validation
-
-| Method | Mean macro-F1 | Macro-F1 SD | Mean recall for class p |
-|---|---:|---:|---:|
-| Linear Regression | **0.5446** | 0.0582 | 0.6146 |
-| Logistic Regression | 0.5357 | 0.0562 | 0.5965 |
-| Decision Tree | 0.4776 | 0.0812 | 0.5116 |
-| Majority-class baseline | 0.3581 | 0.0061 | 1.0000 |
-
-All three fitted models exceeded the majority-class baseline in mean macro-F1. Linear Regression was selected for the final evaluation; the closely spaced validation means do not establish a statistically significant difference between the top two models.
-
-### Held-out test
-
-| Selected model | Macro-F1 | Recall for class p |
-|---|---:|---:|
-| Thresholded Linear Regression | **0.5604** | **0.7373** |
-
-The model correctly predicted 4,945 of 6,707 held-out records labeled `p`. These results highlight the challenge of generalizing to unseen species, even with simulated data.
-
-**Limitations:** This research is based on simulated records. It is not a real-world mushroom identification or food-safety tool and must never be used to decide whether a mushroom is safe to eat.
-
-## Repository and reproduction
-
-| File | Purpose |
-|---|---|
-| [01_train_preprocessing.ipynb](01_train_preprocessing.ipynb) | Training EDA, preprocessing, group-aware cross-validation and model comparison |
-| [02_final_test_evaluation.ipynb](02_final_test_evaluation.ipynb) | Refit and recorded held-out evaluation |
-| `secondary_data_generated.csv` | Dataset |
-| `train.csv`, `test.csv` | Prepared species-disjoint splits |
-
-```bash
-git clone https://github.com/nilayperktas/mushroom_edibility_classification.git
-cd mushroom_edibility_classification
-python -m pip install numpy pandas scikit-learn matplotlib jupyter ipykernel
-jupyter notebook
+```sh
+python -m venv .venv
 ```
 
-Open the training notebook first, then the final-test notebook to review the recorded evaluation. The CSVs use semicolon delimiters. Avoid using held-out results to tune models.
+Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS or Linux. Run `python -m pip install -r requirements.txt` and select the same environment as the notebook kernel.
 
-## Team
+## Run order
 
-Myco Analytics — Nilay Nida Perktaş and Emirhan Uzun. The project proposal assigned Nilay data preparation, EDA, and Decision Tree work, and Emirhan Logistic Regression and evaluation work.
+Run each notebook from top to bottom in the repository root. Keep the included CSV and JSON files there.
 
-## Dataset attribution and references
+1. [Data exploration](01_EDA_Preprocessing.ipynb) documents the split and training data.
+2. [Nilay’s ANOVA analysis](02_Nilay_ANOVA.ipynb) selects 32 encoded columns and compares models.
+3. [Emirhan’s RFE analysis](03_Emirhan_RFE.ipynb) selects 24 encoded columns and exports nine rows to `emirhan_rfe_results.csv`.
+4. [Team comparison](EmirhanUzun_23040102072_MycoAnalytics_FEE308_4.ipynb) reruns training-only ANOVA validation, checks the shared reference and produces [all validation results](team_cv.csv) and [finalists](team_finalists.csv). This notebook can also run independently from the included RFE export.
 
-- Wagner, D., Heider, D., and Hattab, G. (2021). *Secondary Mushroom*. UCI Machine Learning Repository. [DOI: 10.24432/C5FP5Q](https://doi.org/10.24432/C5FP5Q). Dataset licensed under CC BY 4.0.
-- Wagner, D., Heider, D., and Hattab, G. (2021). Mushroom data creation, curation, and simulation to support classification tasks. *Scientific Reports*, 11, 8134. [DOI: 10.1038/s41598-021-87602-3](https://doi.org/10.1038/s41598-021-87602-3).
+## Data and evaluation
+
+D. Wagner, D. Heider and G. Hattab, [Secondary Mushroom](https://archive.ics.uci.edu/dataset/848/secondary), UCI Machine Learning Repository, 2021. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The source file is `secondary_data_generated.csv`. We added a group identifier for each block of 353 simulated rows as a proxy for species. The semicolon-delimited training and test files contain 48,714 rows in 138 groups and 12,355 rows in 35 separate groups. We exclude the identifier and target from predictors. The labels are edible (e) and poisonous or unknown (p).
+
+Both paths use `myco_protocol.py`, seed 42 and five stratified group folds. Preprocessing and selection are fitted inside each training fold. We rank by mean Macro F1 and report balanced accuracy and both class recalls. We compare a majority baseline, Logistic Regression, Decision Tree, Random Forest and Extra Trees. Reusing tuning folds for comparison can introduce optimism.
+
+| Model | Validation Macro F1 (mean ± SD) | Test Macro F1 |
+| --- | --- | --- |
+| Random Forest, full | 0.6120 ± 0.0449 | 0.6741 |
+| Extra Trees, ANOVA | 0.6040 ± 0.0606 | 0.5655 |
+| Extra Trees, RFE | 0.5301 ± 0.0794 | 0.5565 |
+
+The test split had already been used in earlier experiments. The full and ANOVA scores come from `final_assessment_scores.json`. Its RFE entry refers to Logistic Regression. The supplementary Extra Trees result comes from `rfe_holdout.json`. Keep this file in place. If it is missing, `evaluate_rfe.py` fits the frozen pipeline and runs test predictions again. No separate evaluation command is needed.
